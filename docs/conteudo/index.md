@@ -43,27 +43,38 @@ Um transpilador construído em C++17, Flex e Bison. Esta documentação reúne a
 
 ## O que o compilador faz
 
+O **lua2py** recebe um programa escrito em um subconjunto de **Lua** e produz um arquivo **Python** que pode ser executado separadamente. Essa tradução entre linguagens de programação é chamada de **transpilação**. O projeto implementa as etapas de um compilador usando C++17, Flex e Bison.
+
 ```text
-Lua → Flex → Bison / AST → resolução de nomes → validação semântica → Python + runtime
+Código Lua → tokens → árvore sintática (AST) → análise semântica → código Python
 ```
 
-O executável `build/lua2py` aceita um arquivo `.lua` ou a entrada padrão. A saída é um programa Python autossuficiente. Erros de compilação são enviados a `stderr` e retornam código 1.
+O Flex reconhece palavras-chave, nomes, números e operadores. O parser Bison verifica como esses elementos se combinam e constrói a AST, uma árvore que representa comandos e expressões. Em seguida, o compilador resolve os nomes das variáveis e funções nos respectivos escopos e faz as verificações semânticas implementadas. Por fim, percorre a árvore para gerar Python.
 
-## Publicação no fork
+O subconjunto inclui variáveis locais e globais, expressões, condicionais, laços, funções, recursão, retornos múltiplos e tabelas. A tradução inclui um **runtime de apoio no próprio arquivo gerado**, responsável por adaptar comportamentos de Lua: por exemplo, `0` e a string vazia são verdadeiros em condições, e sequências em tabelas usam índices a partir de 1.
 
-Esta documentação é publicada pelo fork [Joaolramos/GRUPO2-COMP2026.2](https://github.com/Joaolramos/GRUPO2-COMP2026.2). A configuração foi adaptada em **02/12/2026**. As issues, os commits e os resultados abaixo preservam a referência histórica de 27/11/2026; a mudança de hospedagem não constitui nova execução dos testes nem comprovação das entrevistas.
+### Um exemplo na prática
 
-## Situação documentada
+Salve este programa como `entrada.lua`:
 
-**Referência: 27/11/2026, America/Bahia.** A documentação descreve o commit [`1c5e2e3`](https://github.com/PVictorMSI/GRUPO2-COMP2026.2/commit/1c5e2e3bcb7de59f86bffb9cf0c527081a313a43) e a consulta às issues. O [registro de fontes](fontes/index.md) permite reproduzir a análise.
+```lua
+local total = 0
+for i = 1, 5 do
+    total = total + i
+end
+print(total)
+```
 
-- **144 verificações locais aprovadas**, nenhuma falha; Valgrind indisponível nesta execução.
-- **55 issues catalogadas**, incluindo épicos, frentes e um registro de teste de integração.
-- **4 épicos no Projects**: gerenciamento, especificação, implementação e testes/documentação.
-- Entrevistas finais previstas para **30/11 e 02/12/2026**. A data individual da equipe não foi localizada.
+Com o compilador já construído, traduza o programa e execute o resultado:
 
-!!! attention "Estado da issue e evidência técnica"
-    Issues fechadas registram o estado no GitHub, mas não substituem a verificação do código. As [divergências e limitações](projeto/limitacoes.md), inclusive a ausência de uma RI separada, estão registradas explicitamente.
+```bash
+./build/lua2py entrada.lua -o saida.py
+python3 saida.py
+```
+
+O programa imprime **15**. A primeira linha gera `saida.py`; a segunda executa esse arquivo com Python. O executável também aceita entrada padrão e pode enviar o código gerado à saída padrão. Erros identificados durante a compilação são enviados à saída de erro, com código de retorno 1.
+
+O projeto cobre um subconjunto da linguagem: recursos como `require`, metatabelas e corrotinas estão fora do escopo. Consulte o [escopo da linguagem](projeto/escopo.md), os [exemplos](guia/exemplos.md) e o [guia de instalação](guia/instalacao.md) para preparar e executar seus programas.
 
 ## Equipe
 

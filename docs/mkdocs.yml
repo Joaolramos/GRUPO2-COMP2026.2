@@ -5,7 +5,7 @@ site_description: Documentação do transpilador Lua para Python, Compiladores 1
 site_url: https://joaolramos.github.io/GRUPO2-COMP2026.2/
 repo_url: https://github.com/Joaolramos/GRUPO2-COMP2026.2
 repo_name: Joaolramos/GRUPO2-COMP2026.2
-edit_uri: edit/main/docs/conteudo/
+edit_uri: ""
 copyright: Grupo 2 · Compiladores 1 · UnB/FCTE · 2026.2
 theme:
   name: material
@@ -28,13 +28,14 @@ theme:
         name: Ativar modo claro
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
+    - toc.integrate
     - navigation.sections
     - navigation.top
     - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.action.edit
 plugins:
   - search:
       lang: pt
@@ -44,7 +45,8 @@ markdown_extensions:
   - md_in_html
   - tables
   - toc:
-      permalink: true
+      permalink: false
+      title: Índice
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.highlight:
