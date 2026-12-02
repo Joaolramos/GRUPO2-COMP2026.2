@@ -18,37 +18,32 @@ Nossa equipe é formada por estudantes da disciplina de **Compiladores 1**, do c
   <tr>
     <td align="center" valign="top" width="160">
       <a href="https://github.com/Camile0318">
-        <img src="docs/conteudo/assets/Camille.jpg" alt="Foto de Camile" width="120"><br>
-        <strong>Camile</strong><br>
-        @Camile0318
+        <img src="docs/conteudo/assets/Camille.jpg" alt="Foto de Camile Oliviera" width="120"><br>
+        <strong>Camile Oliviera</strong>
       </a>
     </td>
     <td align="center" valign="top" width="160">
       <a href="https://github.com/Giih-martins">
         <img src="docs/conteudo/assets/Giovana.jpeg" alt="Foto de Giovana Martins de Brito" width="120"><br>
-        <strong>Giovana Martins de Brito</strong><br>
-        @Giih-martins
+        <strong>Giovana Martins de Brito</strong>
       </a>
     </td>
     <td align="center" valign="top" width="160">
       <a href="https://github.com/Joaolramos">
         <img src="docs/conteudo/assets/JoaoR.jpg" alt="Foto de João Ramos" width="120"><br>
-        <strong>João Ramos</strong><br>
-        @Joaolramos
+        <strong>João Ramos</strong>
       </a>
     </td>
     <td align="center" valign="top" width="160">
       <a href="https://github.com/PVictorMSI">
-        <img src="docs/conteudo/assets/Paulo.jpeg" alt="Foto de Paulo Victor Mendes Silva" width="120"><br>
-        <strong>Paulo Victor Mendes Silva</strong><br>
-        @PVictorMSI
+        <img src="docs/conteudo/assets/Paulo.jpeg" alt="Foto de Paulo Mendes" width="120"><br>
+        <strong>Paulo Mendes</strong>
       </a>
     </td>
     <td align="center" valign="top" width="160">
       <a href="https://github.com/ChickRicks">
-        <img src="docs/conteudo/assets/Ricardo.jpeg" alt="Foto de Ricardo" width="120"><br>
-        <strong>Ricardo</strong><br>
-        @ChickRicks
+        <img src="docs/conteudo/assets/Ricardo.jpeg" alt="Foto de Ricardo Lucas" width="120"><br>
+        <strong>Ricardo Lucas</strong>
       </a>
     </td>
   </tr>
@@ -58,11 +53,11 @@ Nossa equipe é formada por estudantes da disciplina de **Compiladores 1**, do c
 
 | Integrante | Responsabilidades registradas |
 | --- | --- |
-| Camile | AST, análise semântica, operadores e geração de código |
+| Camile Oliviera | AST, análise semântica, operadores e geração de código |
 | Giovana Martins de Brito | Léxico, AST, erros semânticos, indentação e memória |
 | João Ramos | Erros léxicos, AST, semântica, geração e memória |
-| Paulo Victor Mendes Silva | Gerenciamento, especificação, parser, símbolos e biblioteca padrão |
-| Ricardo | Testes, gramática, símbolos, funções, tabelas e robustez |
+| Paulo Mendes | Gerenciamento, especificação, parser, símbolos e biblioteca padrão |
+| Ricardo Lucas | Testes, gramática, símbolos, funções, tabelas e robustez |
 
 As frentes acima resumem os responsáveis das issues em 27/11/2026. Consulte a [distribuição completa](docs/conteudo/projeto/equipe.md). A periodicidade da rotação solicitada na issue #7 não está registrada nas fontes consultadas.
 
